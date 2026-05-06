@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT PROJECT Q4</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #f4f5f7;
+        }
+
+        .sidebar {
+            width: 260px;
+            background-color: #1c2025; 
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding-top: 40px;
+            height: 100%;
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-item a {
+            display: block;
+            color: #d1d1d1;
+            text-decoration: none;
+            padding: 12px 35px;
+            font-size: 14px;
+            font-weight: 400;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item a:hover, .nav-item a.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            position: relative;
+            background-image: 
+                linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(240,242,245,0.9) 100%),
+                repeating-linear-gradient(45deg, transparent, transparent 100px, rgba(0,0,0,0.02) 100px, rgba(0,0,0,0.02) 200px);
+            padding: 40px 60px;
+            overflow-y: auto;
+        }
+
+        .main-content::before, .main-content::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .main-content::before {
+            width: 150%;
+            height: 150%;
+            top: -40%;
+            left: -10%;
+            transform: rotate(-15deg);
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1; 
+            display: flex;
+            gap: 40px;
+        }
+
+        .header-column {
+            flex-shrink: 0;
+        }
+
+        .dashboard-badge {
+            background-color: #1c2025;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 12px;
+            display: inline-block;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .work-plan-text {
+            color: #5a5a5a;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+        .curriculum-column {
+            flex-grow: 1;
+        }
+
+        .ict-title {
+            color: #48cae4; 
+            font-weight: 500;
+            font-size: 22px;
+            margin-bottom: 5px;
+            margin-top: 10px;
+        }
+
+        .curriculum-subtitle {
+            color: #2b2b2b;
+            text-decoration: underline;
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .curriculum-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            max-width: 600px;
+        }
+
+        .curriculum-list {
+            list-style-type: upper-roman;
+            padding-left: 20px;
+            margin: 0;
+            color: #2b2b2b;
+            font-weight: 500;
+        }
+
+        .curriculum-list > li {
+            margin-bottom: 25px;
+        }
+
+        .quarter-highlight {
+            background-color: #94e3ea; 
+            padding: 1px 6px;
+            border-radius: 3px;
+        }
+
+        .topic-list {
+            list-style-type: circle;
+            padding-left: 25px;
+            margin-top: 10px;
+            color: #4a4a4a;
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        .topic-list li {
+            margin-bottom: 6px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li class="nav-item"><a href="notebooks.html">Virtual Notebooks</a></li>
+            <li class="nav-item"><a href="tasks.html">Tasks</a></li>
+            <li class="nav-item"><a href="profile.html">Profile</a></li>
+            <li class="nav-item logout-btn"><a href="index.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="content-wrapper">
+            
+            <div class="header-column">
+                <div class="dashboard-badge">Dashboard</div>
+                <div class="work-plan-text">Quarter Work Plan</div>
+            </div>
+
+            <div class="curriculum-column">
+                <h1 class="ict-title">Information and Communications Technology</h1>
+                <h2 class="curriculum-subtitle">The Curriculum</h2>
+
+                <div class="curriculum-card">
+                    <ol class="curriculum-list">
+                        <li> <span class="quarter-highlight">1st Quarter</span>
+                            <ul class="topic-list">
+                                <li>Introduction to HTML</li>
+                                <li>Basic CSS Styling</li>
+                                <li>Quarter Project</li>
+                            </ul>
+                        </li>
+                        <li> <span class="quarter-highlight">2nd Quarter</span>
+                            <ul class="topic-list">
+                                <li>Introduction to Bootstrap</li>
+                                <li>Bootstrap with Forms</li>
+                                <li>Quarter Project</li>
+                            </ul>
+                        </li>
+                        <li> <span class="quarter-highlight">3rd Quarter</span>
+                            <ul class="topic-list">
+                                <li>Introduction to JavaScript</li>
+                                <li>JavaScript data types, operators and variables</li>
+                                <li>JavaScript functions and events</li>
+                                <li>Quarter Project</li>
+                            </ul>
+                        </li>
+                        <li> <span class="quarter-highlight">4th Quarter</span>
+                            <ul class="topic-list">
+                                <li>Conditional Statements</li>
+                                <li>Iteration Statements</li>
+                                <li>Quarter Project</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
